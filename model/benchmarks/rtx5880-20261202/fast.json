@@ -1,0 +1,80 @@
+{
+  "arguments": {
+    "backend": "cuda",
+    "chip_ids": "0",
+    "advanced_cp": false,
+    "decode_threads": 6,
+    "cache_dir": "work/neuron-cache",
+    "example": null,
+    "source": null,
+    "prompt": null,
+    "prompt_file": null,
+    "ref": null,
+    "assets": "/work/assets",
+    "checkpoint": null,
+    "output": "/work/results/fast",
+    "offline": false,
+    "download_only": false,
+    "dry_run": false,
+    "doctor": false,
+    "frames": 25,
+    "source_frames": null,
+    "reference_frames": null,
+    "source_start": 0,
+    "reference_start": 0,
+    "bucket": [
+      256,
+      448
+    ],
+    "steps": 50,
+    "cfg_scale": 1.5,
+    "seed": 42,
+    "resident": false,
+    "optimization": "fast",
+    "quantization": "none",
+    "quantize_target": "transformer",
+    "repeats": 3,
+    "compare": "/work/results/reference/frames.pt"
+  },
+  "prompt": "Highlight the complete visible physical robot in green, including the robot arm body, gripper, joints, and physically attached cables. Preserve the original scene, camera view, timing, and every non-robot pixel. Do not highlight furniture, printed robot images, reflections, shadows, screens, rails, pillows, drawers, or unrelated objects. Do not infer or complete robot geometry that is invisible or outside the frame.",
+  "sources": [
+    "/work/assets/examples/robot/input.mp4"
+  ],
+  "references": [],
+  "torch": "2.11.0+cu128",
+  "cuda": "12.8",
+  "gpu": "NVIDIA RTX 5880 Ada Generation",
+  "quantization": {
+    "mode": "none",
+    "target": "transformer",
+    "components": {}
+  },
+  "load_seconds": 1.261031792499125,
+  "quantization_seconds": 9.435229003429413e-06,
+  "runs": [
+    {
+      "seconds": 48.51467524841428,
+      "peak_allocated_bytes": 28649369088,
+      "peak_reserved_bytes": 29202841600
+    },
+    {
+      "seconds": 21.833029810339212,
+      "peak_allocated_bytes": 28649369088,
+      "peak_reserved_bytes": 29202841600
+    },
+    {
+      "seconds": 23.131991076283157,
+      "peak_allocated_bytes": 28649369088,
+      "peak_reserved_bytes": 29202841600
+    }
+  ],
+  "warm_median_seconds": 22.482510443311185,
+  "comparison": {
+    "baseline": "/work/results/reference/frames.pt",
+    "mse": 5.669188794854563e-06,
+    "mae": 0.0012947479262948036,
+    "psnr_db": 52.464790799294256,
+    "exact": false,
+    "note": "Pixel fidelity, not semantic task accuracy"
+  }
+}

@@ -25,8 +25,9 @@ before GPU placement. Host RAM must still accommodate the original model.
 
 `inference-config.json` records quantization settings, layer counts, package and
 GPU identity, end-to-end generation seconds and peak allocator memory. Timing
-excludes checkpoint loading and quantization, and includes input preparation,
-model transfers, sampling, decoding and video writing. CUDA is synchronized at
+excludes checkpoint loading, quantization and initial resident placement. It
+includes input preparation, per-request model transfers, sampling, decoding and
+video writing. CUDA is synchronized at
 measurement boundaries. Allocator reserved memory is not device-wide usage.
 
 ## Matched measurements
@@ -60,3 +61,7 @@ Compilation and cold prompt encoding are included in the cold request.
 and CUDA, including repeated device transfers. This test does not validate the
 full checkpoint or output quality. Full-model acceptance requires the above
 measurements and visual review.
+
+Quantization is applied in memory at each process start; this fork does not yet
+export a standalone quantized checkpoint. Keep one pipeline loaded to amortize
+the CPU quantization cost.

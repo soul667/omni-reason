@@ -1,0 +1,72 @@
+{
+  "arguments": {
+    "backend": "cuda",
+    "chip_ids": "0",
+    "advanced_cp": false,
+    "decode_threads": 6,
+    "cache_dir": "work/neuron-cache",
+    "example": null,
+    "source": null,
+    "prompt": null,
+    "prompt_file": null,
+    "ref": null,
+    "assets": "/work/assets",
+    "checkpoint": null,
+    "output": "/work/results/reference",
+    "offline": false,
+    "download_only": false,
+    "dry_run": false,
+    "doctor": false,
+    "frames": 25,
+    "source_frames": null,
+    "reference_frames": null,
+    "source_start": 0,
+    "reference_start": 0,
+    "bucket": [
+      256,
+      448
+    ],
+    "steps": 50,
+    "cfg_scale": 1.5,
+    "seed": 42,
+    "resident": false,
+    "optimization": "reference",
+    "quantization": "none",
+    "quantize_target": "transformer",
+    "repeats": 3,
+    "compare": null
+  },
+  "prompt": "Highlight the complete visible physical robot in green, including the robot arm body, gripper, joints, and physically attached cables. Preserve the original scene, camera view, timing, and every non-robot pixel. Do not highlight furniture, printed robot images, reflections, shadows, screens, rails, pillows, drawers, or unrelated objects. Do not infer or complete robot geometry that is invisible or outside the frame.",
+  "sources": [
+    "/work/assets/examples/robot/input.mp4"
+  ],
+  "references": [],
+  "torch": "2.11.0+cu128",
+  "cuda": "12.8",
+  "gpu": "NVIDIA RTX 5880 Ada Generation",
+  "quantization": {
+    "mode": "none",
+    "target": "transformer",
+    "components": {}
+  },
+  "load_seconds": 1.3811870021745563,
+  "quantization_seconds": 3.6545097827911377e-06,
+  "runs": [
+    {
+      "seconds": 57.59859806019813,
+      "peak_allocated_bytes": 28100680704,
+      "peak_reserved_bytes": 28533850112
+    },
+    {
+      "seconds": 27.015498753637075,
+      "peak_allocated_bytes": 28100680704,
+      "peak_reserved_bytes": 28535947264
+    },
+    {
+      "seconds": 27.62603945750743,
+      "peak_allocated_bytes": 28100680704,
+      "peak_reserved_bytes": 28535947264
+    }
+  ],
+  "warm_median_seconds": 27.320769105572253
+}
