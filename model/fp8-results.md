@@ -22,3 +22,16 @@ median is 20.51 s. Short 25-step and 12-step measurements (16.85 s and 5.46 s)
 are different sampling settings and not same-workload speedups.
 
 Raw reports are under `benchmarks/rtx5880-20261202-round2/`.
+
+## Selective FP8 (2026-12-03)
+
+`--quantization fp8-ffn` quantizes only transformer feed-forward linear
+layers. On the same 50-step robot example, warm median latency was 18.43 s,
+peak warm allocated memory 20.68 GiB, and PSNR against BF16 reference was
+34.35 dB (versus 29.00 dB for full-transformer FP8). The tested default FP8
+remains faster. The first selective-FP8 request took 145.25 s including
+compilation; its two warm measurements were 16.59 and 20.27 s.
+
+An experimental per-row FP8 configuration succeeded on a small linear layer
+but produced non-finite pixels on the full model; it is not offered as a
+supported mode. The two completed FP8 modes remain approximate.
