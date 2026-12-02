@@ -1,0 +1,87 @@
+{
+  "arguments": {
+    "backend": "cuda",
+    "chip_ids": "0",
+    "advanced_cp": false,
+    "decode_threads": 6,
+    "cache_dir": "work/neuron-cache",
+    "example": "colorization",
+    "source": null,
+    "prompt": null,
+    "prompt_file": null,
+    "ref": null,
+    "assets": "/work/assets",
+    "checkpoint": null,
+    "output": "/work/results/colorization-fp8-compiled",
+    "offline": false,
+    "download_only": false,
+    "dry_run": false,
+    "doctor": false,
+    "frames": 25,
+    "source_frames": null,
+    "reference_frames": null,
+    "source_start": 0,
+    "reference_start": 0,
+    "bucket": [
+      256,
+      448
+    ],
+    "steps": 50,
+    "cfg_scale": 1.5,
+    "seed": 42,
+    "resident": false,
+    "optimization": "compiled",
+    "quantization": "fp8",
+    "quantize_target": "transformer",
+    "repeats": 3,
+    "compare": "/work/results/colorization-compiled/frames.pt"
+  },
+  "prompt": "Colorize the entire grayscale video using the provided RGB image of its first frame as the color reference. Keep the colors of people, objects, and the scene consistent with the reference and stable over time. Preserve all motion, camera movement, structure, frame timing, and resolution. Return the complete color video.",
+  "sources": [
+    "/work/assets/examples/colorization-bbb/input.mp4"
+  ],
+  "references": [
+    "/work/assets/examples/colorization-bbb/reference.png"
+  ],
+  "torch": "2.11.0+cu128",
+  "cuda": "12.8",
+  "gpu": "NVIDIA RTX 5880 Ada Generation",
+  "quantization": {
+    "mode": "fp8",
+    "target": "transformer",
+    "components": {
+      "transformer": {
+        "linear_layers": 584
+      }
+    },
+    "torchao_version": "0.14.1"
+  },
+  "load_seconds": 1.7485484201461077,
+  "quantization_seconds": 111.8885838361457,
+  "runs": [
+    {
+      "seconds": 178.04561624955386,
+      "peak_allocated_bytes": 26011918848,
+      "peak_reserved_bytes": 26797408256
+    },
+    {
+      "seconds": 13.102290651760995,
+      "peak_allocated_bytes": 15532155904,
+      "peak_reserved_bytes": 16190013440
+    },
+    {
+      "seconds": 13.225278890691698,
+      "peak_allocated_bytes": 15532155904,
+      "peak_reserved_bytes": 16190013440
+    }
+  ],
+  "warm_median_seconds": 13.163784771226346,
+  "comparison": {
+    "baseline": "/work/results/colorization-compiled/frames.pt",
+    "mse": 0.00033465982414782047,
+    "mae": 0.013493424281477928,
+    "psnr_db": 34.75396421488023,
+    "exact": false,
+    "note": "Pixel fidelity, not semantic task accuracy"
+  }
+}

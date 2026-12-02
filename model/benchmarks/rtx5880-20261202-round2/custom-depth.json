@@ -1,0 +1,74 @@
+{
+  "arguments": {
+    "backend": "cuda",
+    "chip_ids": "0",
+    "advanced_cp": false,
+    "decode_threads": 6,
+    "cache_dir": "work/neuron-cache",
+    "example": null,
+    "source": [
+      "/work/assets/examples/robot/input.mp4"
+    ],
+    "prompt": null,
+    "prompt_file": "/work/depth-prompt.txt",
+    "ref": null,
+    "assets": "/work/assets",
+    "checkpoint": null,
+    "output": "/work/results/custom-depth",
+    "offline": false,
+    "download_only": false,
+    "dry_run": false,
+    "doctor": false,
+    "frames": 25,
+    "source_frames": null,
+    "reference_frames": null,
+    "source_start": 0,
+    "reference_start": 0,
+    "bucket": [
+      256,
+      448
+    ],
+    "steps": 50,
+    "cfg_scale": 1.5,
+    "seed": 42,
+    "resident": false,
+    "optimization": "compiled",
+    "quantization": "none",
+    "quantize_target": "transformer",
+    "repeats": 3,
+    "compare": null
+  },
+  "prompt": "Convert this RGB video of a Panda robot into the publisher-style grayscale depth-appearance video of the same scene. Use the publisher's observed polarity: within each frame, nearer visible surfaces are darker and farther visible surfaces are lighter; gray values express depth ordering, not metric distance. Preserve the viewpoint, objects, motion, frame order, timing, continuous gray levels, and native soft/noisy boundaries and invalid/background values. This is a continuous depth map, not a binary foreground mask. Do not threshold, sharpen, recolor, normalize per frame, or add annotations.",
+  "sources": [
+    "/work/assets/examples/robot/input.mp4"
+  ],
+  "references": [],
+  "torch": "2.11.0+cu128",
+  "cuda": "12.8",
+  "gpu": "NVIDIA RTX 5880 Ada Generation",
+  "quantization": {
+    "mode": "none",
+    "target": "transformer",
+    "components": {}
+  },
+  "load_seconds": 1.2727055279538035,
+  "quantization_seconds": 1.2999400496482849e-05,
+  "runs": [
+    {
+      "seconds": 51.50291172321886,
+      "peak_allocated_bytes": 28650548736,
+      "peak_reserved_bytes": 29290921984
+    },
+    {
+      "seconds": 20.993478141725063,
+      "peak_allocated_bytes": 28650548736,
+      "peak_reserved_bytes": 29290921984
+    },
+    {
+      "seconds": 21.175446584820747,
+      "peak_allocated_bytes": 28650548736,
+      "peak_reserved_bytes": 29290921984
+    }
+  ],
+  "warm_median_seconds": 21.084462363272905
+}

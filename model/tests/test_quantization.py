@@ -11,6 +11,10 @@ class QuantizationTests(unittest.TestCase):
     def test_default_does_not_touch_pipeline(self):
         self.assertEqual(apply_quantization(None)['mode'], 'none')
 
+    def test_fp8_rejects_unvalidated_text_target(self):
+        with self.assertRaises(ValueError):
+            apply_quantization(None, 'fp8', 'both')
+
     def test_invalid_mode_fails_before_runtime_import(self):
         with self.assertRaises(ValueError):
             apply_quantization(None, 'int4')

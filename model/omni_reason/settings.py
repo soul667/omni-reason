@@ -7,7 +7,7 @@ STEPS = 50
 GUIDANCE_SCALE = 1.5
 SEED = 42
 OPTIMIZATION = "reuse"
-OPTIMIZATIONS = ("reference", "reuse", "fast", "compiled")
+OPTIMIZATIONS = ("reference", "reuse", "fast", "compiled", "block-compiled")
 
 
 def validate_optimization(value):

@@ -175,7 +175,11 @@ def sampling_model(model,batch,mode=settings.OPTIMIZATION):
     Fast/compiled paths preserve weights and the algorithm, not bitwise rounding.
     """
     settings.validate_optimization(mode)
-    if mode=='reference':
+    if mode=='block-compiled':
+        from .block_attention import block_attention
+        with block_attention(model,batch), sampling_model(model,batch,'compiled') as optimized:
+            yield optimized
+    elif mode=='reference':
         yield model
     elif mode=='reuse':
         yield RequestCompute(model,batch)

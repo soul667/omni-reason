@@ -42,8 +42,8 @@ def parser(prog=None):
     cuda.add_argument('--resident', action='store_true', help='Keep inference models on the GPU; requires more memory')
     cuda.add_argument('--optimization', choices=settings.OPTIMIZATIONS, default=settings.OPTIMIZATION,
                    help='reuse preserves reference outputs; fast/compiled may change floating-point rounding')
-    cuda.add_argument('--quantization', choices=['none', 'int8'], default='none',
-                   help='Experimental torchao weight-only quantization; changes outputs')
+    cuda.add_argument('--quantization', choices=['none', 'int8', 'fp8'], default='none',
+                   help='Experimental torchao INT8 weights or FP8 weights/activations; changes outputs')
     cuda.add_argument('--quantize-target', choices=['transformer', 'text_encoder', 'both'],
                    default='transformer')
     return p
