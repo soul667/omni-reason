@@ -42,6 +42,10 @@ def parser(prog=None):
     cuda.add_argument('--resident', action='store_true', help='Keep inference models on the GPU; requires more memory')
     cuda.add_argument('--optimization', choices=settings.OPTIMIZATIONS, default=settings.OPTIMIZATION,
                    help='reuse preserves reference outputs; fast/compiled may change floating-point rounding')
+    cuda.add_argument('--quantization', choices=['none', 'int8'], default='none',
+                   help='Experimental torchao weight-only quantization; changes outputs')
+    cuda.add_argument('--quantize-target', choices=['transformer', 'text_encoder', 'both'],
+                   default='transformer')
     return p
 
 
@@ -71,6 +75,8 @@ def generate(args, paths, prompt, sources, references):
     location = paths['model_index.json'].parent
     pipe = OmniReasonPipeline.from_pretrained(location, torch_dtype=torch.bfloat16,
                                              local_files_only=True)
+    from .quantization import apply_quantization
+    quantization = apply_quantization(pipe, args.quantization, args.quantize_target)
     if args.resident:
         pipe.to('cuda')
     else:
@@ -78,16 +84,27 @@ def generate(args, paths, prompt, sources, references):
     def resolve(names):
         return [str(paths[name] if name in paths else Path(name).resolve()) for name in names]
     sources, references = resolve(sources), resolve(references)
+    import time
+    torch.cuda.synchronize()
+    torch.cuda.reset_peak_memory_stats()
+    started = time.perf_counter()
     result = pipe(prompt, sources, references, num_frames=args.frames,
                   height=args.bucket[0], width=args.bucket[1], num_inference_steps=args.steps,
                   guidance_scale=args.cfg_scale, seed=args.seed, output_dir=args.output.resolve(),
                   optimization=args.optimization, **window_options(args))
+    torch.cuda.synchronize()
+    elapsed = time.perf_counter() - started
     config = {'model_format': 'components', 'assets': str(location.resolve()),
               'prompt': prompt, 'sources': sources, 'references': references,
               'frames': args.frames, 'height': args.bucket[0], 'width': args.bucket[1],
               'steps': args.steps, 'cfg_scale': args.cfg_scale, 'seed': args.seed,
               'fps': pipe.config.fps, 'dtype': 'bfloat16', 'sampling_state_dtype': 'float32',
               'model_cpu_offload': not args.resident,'optimization':args.optimization}
+    config.update(quantization=quantization, generation_seconds=elapsed,
+                  peak_allocated_bytes=torch.cuda.max_memory_allocated(),
+                  peak_reserved_bytes=torch.cuda.max_memory_reserved(),
+                  torch_version=torch.__version__, cuda_version=torch.version.cuda,
+                  gpu_name=torch.cuda.get_device_name())
     config.update(window_options(args))
     if args.checkpoint:
         import hashlib
@@ -106,6 +123,8 @@ def window_options(args):
 def main(argv=None, prog=None):
     args = parser(prog).parse_args(argv)
     try:
+        if args.backend != 'cuda' and args.quantization != 'none':
+            raise ValueError('Quantization is supported only for the CUDA backend')
         if args.doctor:
             if args.backend == 'trainium':
                 from .neuron.interface import doctor
@@ -138,6 +157,7 @@ def main(argv=None, prog=None):
                               'input': sources, 'reference': references, 'prompt': prompt,
                               'frames': args.frames, 'bucket': args.bucket, 'steps': args.steps,
                               'cfg_scale': args.cfg_scale, 'seed': args.seed,'optimization':args.optimization,
+                              'quantization': args.quantization, 'quantize_target': args.quantize_target,
                               'assets': str(args.assets), 'checkpoint': str(args.checkpoint) if args.checkpoint else None,
                               'output': str(args.output), **window_options(args)}, indent=2))
             return 0

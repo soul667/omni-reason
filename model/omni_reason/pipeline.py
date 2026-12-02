@@ -103,6 +103,7 @@ class OmniReasonPipeline(DiffusionPipeline):
         """Discard retained instruction encodings after editing text components."""
         self._prompt_cache = OrderedDict()
 
+    @torch.inference_mode(False)
     def _stage(self, text=False):
         if self._offload:
             inactive = self.transformer if text else self.text_encoder
