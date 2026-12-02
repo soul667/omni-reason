@@ -21,12 +21,20 @@ CPU offload selects both the DiT and text encoder, with TORCH_SDPA.
 | [Robot, short reference](media/robot-2step-reference.mp4) | 2 | Original pipeline; same A6000 and Torch runtime |
 | [Robot, RTX 5880 reference](media/robot-50step-5880-reference.mp4) | 50 | Standalone reference, Torch 2.11+cu128 |
 | [Colorization, RTX 5880 compiled](media/colorization-50step-5880-compiled.mp4) | 50 | Standalone compiled, Torch 2.11+cu128 |
+| [Robot, A6000 native](media/robot-50step-a6000-native.mp4) | 50 | Native vLLM-Omni, matched GPU and runtime |
+| [Robot, A6000 reference](media/robot-50step-a6000-reference.mp4) | 50 | Original pipeline, matched GPU and runtime |
 
 The 2-step pair has exactly equal normalized floating pixels, MSE 0. The
 50-step cross-platform comparisons use raw normalized tensors rather than
 compressed video pixels: robot PSNR 48.34 dB, colorization 46.08 dB. The latter
 uses a compiled reference; neither is a same-hardware 50-step parity or
 semantic task-accuracy result. Shared-machine latency is not a speed claim.
+
+On another A6000, the two completed 50-step native/reference pairs matched
+normalized floating pixels exactly (both MSE 0 before encoding). See
+[`matched.json`](matched.json) for the individual request timings. The third
+native request failed when another process occupied 21.63 GiB, so only two
+native requests completed; no matched warm median or speedup is claimed.
 
 ## Attribution
 
