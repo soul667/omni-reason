@@ -11,6 +11,9 @@ incompatible optional C++ extensions on this PyTorch release; the tested INT8
 path uses PyTorch operations. Do not infer support for other quantization modes.
 TorchAO 0.17.0 is incompatible with this pinned Diffusers import path.
 
+Install the optional dependency into the model environment with
+`python -m pip install -e ".[quantization]"`.
+
 ```bash
 python model/run.py --example robot --quantization int8 \
   --quantize-target both --optimization fast --output work/robot-int8
